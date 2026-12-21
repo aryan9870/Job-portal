@@ -8,9 +8,10 @@ import { AppContext } from "../context/AppContext";
 import { AlertContext } from "../context/AlertContext";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
+import ChatBox from "../components/ChatBoxApplicant";
 
 const Applictions = () => {
-  const { backendUrl } = useContext(AppContext);
+  const { backendUrl, setShowChat, showChat, setSelectedRecruiter, setConversationId, user} = useContext(AppContext);
   const { showAlert } = useContext(AlertContext);
   const [isEdit, setIsEdit] = useState(false);
   const [resume, setResume] = useState(null);
@@ -58,6 +59,46 @@ const Applictions = () => {
       setLoading(false);
     }
   };
+
+  const showChatWindow = async (job) => {
+    try {
+        // 1. Create or get conversation
+        const { data } = await axios.post(
+            backendUrl + "/api/chats",
+            {
+                jobId: job.job_id,
+                recruiterId: job.recruiter_id,
+                applicantId: user.id
+            },
+            { withCredentials: true }
+        );
+
+        if (data.success) {
+
+          console.log(data)
+
+            // 2. Set selected recruiter
+            setSelectedRecruiter({
+                id: job.recruiter_id,
+                name: job.recruiter_name,
+                image: job.recruiter_image
+            });
+
+            // 3. Store conversation ID
+            setConversationId(data.conversation.id);
+
+            // 4. Open chat window
+            setShowChat(true);
+        }
+
+    } catch (error) {
+        showAlert(
+            error.response?.data?.message || "Something went wrong",
+            "error"
+        );
+    }
+  };
+
 
   return (
     <>
@@ -147,6 +188,9 @@ const Applictions = () => {
                   <th className="py-3 px-4 border-b text-left border-gray-200 max-sm:hidden">
                     Date
                   </th>
+                  <th className="py-3 px-4 border-b text-left border-gray-200 max-sm:hidden">
+                    Message
+                  </th>
                   <th className="py-3 px-4 border-b text-left border-gray-200">
                     Status
                   </th>
@@ -173,6 +217,9 @@ const Applictions = () => {
                       <td className="py-2 px-4 border-b border-gray-200 max-sm:hidden">
                         {moment(job.created_at).format("ll")}
                       </td>
+                      <td className="py-2 px-4 border-b border-gray-200 max-sm:hidden pl-10">
+                        <button onClick={() => showChatWindow(job)} className="cursor-pointer"><i className="fa-regular fa-message"></i></button>
+                      </td>
                       <td className="py-2 px-4 border-b border-gray-200">
                         <span
                           className={`${job.status == "accepted" ? "bg-green-100" : job.status == "rejected" ? "bg-red-100" : "bg-blue-100"} px-4 py-1.5 rounded`}
@@ -187,6 +234,7 @@ const Applictions = () => {
             </table>
           </div>
         )}
+        {showChat && <ChatBox />}
       </div>
       <Footer />
     </>

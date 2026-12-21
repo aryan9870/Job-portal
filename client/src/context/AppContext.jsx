@@ -20,6 +20,11 @@ export const AppContextProvider = (props) => {
 
   const [jobs, setJobs] = useState([]);
 
+  const [showChat, setShowChat] = useState(false);
+  const [conversationId, setConversationId] = useState(null);
+  const [selectedApplicant, setSelectedApplicant] = useState(null);
+  const [selectedRecruiter, setSelectedRecruiter] = useState(null);
+
 
   const fetchGlobalJobs = async () => {
     try {
@@ -76,7 +81,15 @@ export const AppContextProvider = (props) => {
     jobs,
     setJobs,
     fetchGlobalJobs,
-    isAuthLoading
+    isAuthLoading,
+    showChat,
+    setShowChat,
+    setConversationId,
+    conversationId,
+    selectedApplicant,
+    setSelectedApplicant,
+    selectedRecruiter,
+    setSelectedRecruiter,
   };
 
   return (

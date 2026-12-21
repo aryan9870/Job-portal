@@ -6,7 +6,7 @@ import { AlertContext } from "../context/AlertContext";
 import { useNavigate } from "react-router-dom";
 
 const ViewApplications = () => {
-  const { backendUrl } = useContext(AppContext);
+  const { backendUrl, setShowChat, setConversationId, user, setSelectedApplicant } = useContext(AppContext);
   const { showAlert } = useContext(AlertContext);
   const [applications, setApplications] = useState([]);
   const navigate = useNavigate();
@@ -41,6 +41,29 @@ const ViewApplications = () => {
       showAlert(error?.responce?.data?.message, "error");
     }
   };
+
+  const showChatWindow = async (application) => {
+    try {
+      const { data } = await axios.post(
+        backendUrl + "/api/chats",
+        {
+          jobId: application.job_id,
+          recruiterId: user.id,
+          applicantId: application.applicant_id
+        },
+        { withCredentials: true }
+      );
+
+      if(data.success) {
+        console.log(data.conversation);
+        setSelectedApplicant(application);
+        setConversationId(data.conversation.id);
+        setShowChat(true);
+      }
+    } catch (error){
+      showAlert(error.response?.data?.message || "Something went wrong");
+    }
+  }
 
   useEffect(() => {
     fetchApplications();
@@ -81,6 +104,7 @@ const ViewApplications = () => {
               </th>
               <th className="py-2 px-4 max-sm:px-2 text-left">Status</th>
               <th className="py-2 px-4 max-sm:px-2 text-left">Resume</th>
+              <th className="py-2 px-4 max-sm:px-2 text-left">Message</th>
               <th className="py-2 px-4 max-sm:px-2 text-left">Action</th>
             </tr>
           </thead>
@@ -128,10 +152,15 @@ const ViewApplications = () => {
                       />
                     </a>
                   </td>
+                  <td className="py-2 px-4 max-sm:px-2 border-gray-200 border-y text-center text-gray-500">
+                    <button className="cursor-pointer" onClick={() => showChatWindow(application)}>
+                      <i class="fa-regular fa-message"></i>
+                    </button>
+                  </td>
                   <td className="py-2 px-4 max-sm:px-2 border-b relative border-gray-200">
                     <div className="relative inline-block text-left group">
-                      <button className="text-gray-500 action-button text-3xl">
-                        ...
+                      <button className="text-gray-500 action-button">
+                        <i class="fa-solid fa-ellipsis"></i>
                       </button>
                       <div className="z-10 hidden absolute ring-0 left-0 top-0 mt-2 w-32 bg-white border border-gray-200 rounded shadow group-hover:block">
                         <button
@@ -153,6 +182,7 @@ const ViewApplications = () => {
                       </div>
                     </div>
                   </td>
+                  
                 </tr>
               );
             })}

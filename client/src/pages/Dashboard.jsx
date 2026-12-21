@@ -5,11 +5,13 @@ import { useContext } from "react";
 import { AppContext } from "../context/AppContext";
 import { AlertContext } from "../context/AlertContext";
 import axios from "axios";
+import ChatBox from "../components/ChatBoxRecruiter";
 
 const Dashboard = () => {
-  const { setIsLoggedIn, user, setUser, backendUrl } = useContext(AppContext);
+  const { setIsLoggedIn, user, setUser, backendUrl, showChat } = useContext(AppContext);
   const { showAlert } = useContext(AlertContext);
   const navigate = useNavigate();
+
 
   const logout = async () => {
     try {
@@ -104,6 +106,7 @@ const Dashboard = () => {
         </div>
         <div>
           <Outlet />
+          {showChat && <ChatBox />}
         </div>
       </div>
     </div>
