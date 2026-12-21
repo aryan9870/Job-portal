@@ -1,5 +1,4 @@
 import { createServer } from "http";
-import { Server } from "socket.io";
 import express from "express";
 import cors from "cors";
 import ErrorHandler from "./utils/errorHandler.js";
@@ -11,17 +10,14 @@ import { connectDB } from "./config/db.js";
 
 import chatRouter from "./routes/chatRoutes.js";
 
+import { initializeSocket } from "./config/socket.js";
+
 connectDB();
 const app = express();
 
 const httpServer = createServer(app);
 
-const io = new Server(httpServer, {
-  cors: {
-    origin: true,
-    credentials: true,
-  },
-});
+initializeSocket(httpServer);
 
 // Middleware
 
@@ -52,16 +48,6 @@ app.use("/api/chats", chatRouter);
 app.use((req, res, next) => {
   return next(new ErrorHandler(`Route ${req.originalUrl} not found`, 404));
 });
-
-// Socket.IO
-io.on("connection", (socket) => {
-  console.log("User connected:", socket.id);
-
-  socket.on("disconnect", () => {
-    console.log("User disconnected:", socket.id);
-  });
-});
-
 
 // Error handler middleware
 app.use((err, req, res, next) => {

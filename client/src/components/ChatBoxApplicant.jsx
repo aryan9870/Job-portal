@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState, useRef } from "react";
 import axios from "axios";
 import { AppContext } from "../context/AppContext";
+import { io } from "socket.io-client";
 
 const ChatBox = () => {
 
@@ -10,6 +11,7 @@ const ChatBox = () => {
     const [message, setMessage] = useState("");
 
     const messagesEndRef = useRef(null);
+    const socketRef = useRef(null);
 
     
     const fetchMessages = async () => {
@@ -47,7 +49,6 @@ const ChatBox = () => {
             );
 
             if (data.success) {
-                setMessages((prev) => [...prev, data.data]);
                 setMessage("");
             }
 
@@ -78,6 +79,33 @@ const ChatBox = () => {
         });
     }, [messages]);
 
+    useEffect(() => {
+
+        if (!conversationId) return;
+
+        socketRef.current = io(backendUrl, {
+            withCredentials: true,
+        });
+
+        socketRef.current.on("connect", () => {
+
+            console.log("Socket connected:", socketRef.current.id);
+
+            socketRef.current.emit("joinConversation", conversationId);
+
+        });
+
+        // Receive Messages
+        socketRef.current.on("receiveMessage", (newMessage) => {
+            setMessages((prev) => [...prev, newMessage]);
+        });
+
+        return () => {
+            socketRef.current.disconnect();
+        };
+
+    }, [conversationId, backendUrl]);
+
 
     return (
         <div className="w-1/4 h-2/3 bg-white border border-gray-200 rounded-xl shadow-sm flex flex-col fixed right-10 bottom-10">
@@ -92,9 +120,6 @@ const ChatBox = () => {
                     <h3 className="font-semibold text-gray-800">
                         {selectedRecruiter.name}
                     </h3>
-                    <p className="text-xs text-green-600">
-                        Online
-                    </p>
                 </div>
 
                 {/* Close Chat Button */}
@@ -109,9 +134,7 @@ const ChatBox = () => {
             {/* Chat Messages */}
             <div className="flex-1 p-4 space-y-4 overflow-y-auto bg-gray-50">
 
-                <p className="text-center text-xs text-gray-400">
-                    Today
-                </p>
+                
 
                 
             

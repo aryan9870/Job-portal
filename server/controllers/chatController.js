@@ -1,5 +1,6 @@
 
 import { db } from "../config/db.js";
+import { io } from "../config/socket.js";
 
 // Create Conversation
 export const createConversation = async (req, res, next) => {
@@ -103,6 +104,11 @@ export const sendMessage = async (req, res, next) => {
             VALUES ($1, $2, $3)
             RETURNING *`,
             [conversationId, senderId, message]
+        );
+
+        io.to(`conversation_${conversationId}`).emit(
+            "receiveMessage",
+            result.rows[0]
         );
 
         res.status(201).json({
