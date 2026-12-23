@@ -189,7 +189,7 @@ export const forgotPassword = async (req, res, next) => {
     expiresIn: "15m",
   });
 
-  const resetPasswordUrl = `http://localhost:5173/reset-password/${resetToken}`;
+  const resetPasswordUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
   
   const html = `
   <h1>Reset Password</h1>
