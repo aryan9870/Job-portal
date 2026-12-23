@@ -42,3 +42,15 @@ export const updateUserResume = async (id, resume) => {
 
   return result.rows[0];
 };
+
+export const updateUserPassword = async (id, password) => {
+  const result = await db.query(
+    `UPDATE users
+     SET password = $1
+     WHERE id = $2
+     RETURNING *`,
+    [password, id],
+  );
+
+  return result.rows[0];
+};

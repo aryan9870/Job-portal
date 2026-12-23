@@ -2,11 +2,14 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import ErrorHandler from "../utils/errorHandler.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
+import { sendEmail } from "../utils/email.js";
 
 import {
   findUserByEmail,
   createUser,
   updateUserResume,
+  findUserById,
+  updateUserPassword,
 } from "../models/userModel.js";
 
 export const registerUser = async (req, res, next) => {
@@ -165,5 +168,72 @@ export const uploadUserResume = async (req, res, next) => {
     success: true,
     message: "Resume uploaded successfully",
     resume: updatedUser.resume,
+  });
+};
+
+
+export const forgotPassword = async (req, res, next) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return next(new ErrorHandler("Email is required", 400));
+  }
+
+  const user = await findUserByEmail(email);
+
+  if (!user) {
+    return next(new ErrorHandler("User not found", 404));
+  }
+
+  const resetToken = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
+    expiresIn: "15m",
+  });
+
+  const resetPasswordUrl = `http://localhost:5173/reset-password/${resetToken}`;
+  
+  const html = `
+  <h1>Reset Password</h1>
+  <p>Click <a href="${resetPasswordUrl}">here</a> to reset your password</p>
+  `;
+
+  await sendEmail(email, "Reset Password", html);
+
+  res.status(200).json({
+    success: true,
+    message: "Reset password email sent successfully",
+    resetToken,
+  });
+};
+
+export const resetPassword = async (req, res, next) => {
+  const { token } = req.params;
+  const { password, confirmPassword } = req.body;
+
+  if (!password || !confirmPassword) {
+    return next(new ErrorHandler("Password and confirm password are required", 400));
+  }
+
+  if (password !== confirmPassword) {
+    return next(new ErrorHandler("Password and confirm password do not match", 400));
+  }
+
+  const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+  const user = await findUserById(decoded.id);
+  if (!user) {
+    return next(new ErrorHandler("User not found", 404));
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const updatedUser = await updateUserPassword(user.id, hashedPassword);
+
+  res.status(200).json({
+    success: true,
+    message: "Password reset successfully",
+    user: {
+      id: updatedUser.id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+    },
   });
 };

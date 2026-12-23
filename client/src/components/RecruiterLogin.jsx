@@ -89,6 +89,20 @@ const RecruiterLogin = () => {
     }
   };
 
+  const handleForgotPassword = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const response = await axios.post(backendUrl + "/api/users/forgot-password", { email: formData.email });
+      showAlert(response.data.message, "success");
+      setShowRecruiterLogin(false);
+    } catch (error) {
+      showAlert(error.response?.data?.message, "error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     document.body.style.overflow = "hidden";
 
@@ -176,7 +190,7 @@ const RecruiterLogin = () => {
           </>
         )}
         {state === "Login" && (
-          <p className="text-sm text-blue-600 mt-4 cursor-pointer">
+          <p onClick={handleForgotPassword} className="text-sm text-blue-600 mt-4 cursor-pointer">
             Forgot password?
           </p>
         )}

@@ -13,6 +13,7 @@ import ViewApplications from "./pages/ViewApplications";
 import "quill/dist/quill.snow.css";
 import Alert from "./components/Alert";
 import Loading from "./components/Loading";
+import ResetPassword from "./pages/ResetPassword";
 
 const App = () => {
   const { showRecruiterLogin, showUserLogin, isLoggedIn, user, isAuthLoading } =
@@ -33,7 +34,7 @@ const App = () => {
         {isLoggedIn && user?.role === "applicant" && (
           <Route path="/applications" element={<Applictions />} />
         )}
-
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
         {isLoggedIn && user?.role === "recruiter" && (
           <>
             <Route path="/dashboard" element={<Dashboard />}>

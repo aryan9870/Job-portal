@@ -26,6 +26,7 @@ export const AppContextProvider = (props) => {
   const [selectedRecruiter, setSelectedRecruiter] = useState(null);
 
 
+
   const fetchGlobalJobs = async () => {
     try {
       const { data } = await axios.get(backendUrl + "/api/jobs", {withCredentials: true});
