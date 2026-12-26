@@ -59,7 +59,7 @@ const ManageJobs = () => {
 
         <button
           onClick={() => navigate("/dashboard/add-job")}
-          className="px-4 py-3 mt-4 bg-black text-white rounded"
+          className="px-4 py-3 mt-4 bg-black text-white rounded cursor-pointer"
         >
           Add Your First Job
         </button>
@@ -114,7 +114,7 @@ const ManageJobs = () => {
                     <input
                       checked={job.visible}
                       onChange={() => toggleVisibility(job.id)}
-                      className="scale-125 ml-4"
+                      className="scale-125 ml-4 cursor-pointer"
                       type="checkbox"
                     />
                   </td>
@@ -127,7 +127,7 @@ const ManageJobs = () => {
       <div className="mt-4 flex justify-end">
         <button
           onClick={() => navigate("/dashboard/add-job")}
-          className="bg-black text-white py-2 px-4 rounded"
+          className="bg-black text-white py-2 px-4 rounded cursor-pointer"
         >
           Add new job
         </button>

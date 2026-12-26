@@ -186,7 +186,7 @@ const UserLogin = () => {
 
         <button
           type="submit"
-          className="bg-blue-600 w-full text-white py-2  rounded-full mt-4"
+          className="bg-blue-600 w-full text-white py-2  rounded-full mt-4 cursor-pointer"
         >
             {loading ? <i class="fa-solid fa-spinner fa-spin"></i> : state === "Login"
             ? "login"

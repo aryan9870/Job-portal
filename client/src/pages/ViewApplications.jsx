@@ -82,7 +82,7 @@ const ViewApplications = () => {
 
         <button
           onClick={() => navigate("/dashboard/add-job")}
-          className="w-28 py-3 mt-4 bg-black text-white rounded"
+          className="w-28 py-3 mt-4 bg-black text-white rounded cursor-pointer"
         >
           Post a Job
         </button>
@@ -167,7 +167,7 @@ const ViewApplications = () => {
                           onClick={() =>
                             updateApplicationStatus(application.id, "accepted")
                           }
-                          className="block w-full text-left px-4 py-2 text-blue-500 hover:bg-gray-100"
+                          className="block w-full text-left px-4 py-2 text-blue-500 hover:bg-gray-100 cursor-pointer"
                         >
                           Accept
                         </button>
@@ -175,7 +175,7 @@ const ViewApplications = () => {
                           onClick={() =>
                             updateApplicationStatus(application.id, "rejected")
                           }
-                          className="block w-full text-left px-4 py-2 text-red-500 hover:bg-gray-100"
+                          className="block w-full text-left px-4 py-2 text-red-500 hover:bg-gray-100 cursor-pointer"
                         >
                           Reject
                         </button>

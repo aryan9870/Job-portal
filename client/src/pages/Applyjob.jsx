@@ -106,7 +106,7 @@ const Applyjob = () => {
             <div className="flex flex-col justify-center text-end text-sm max-md:mx-auto max-md:text-center">
               <button
                 onClick={applyForJob}
-                className="bg-blue-600 p-2.5 px-10 text-white rounded"
+                className="bg-blue-600 p-2.5 px-10 text-white rounded cursor-pointer"
               >
                 Apply Now
               </button>
@@ -125,7 +125,7 @@ const Applyjob = () => {
               ></div>
               <button
                 onClick={applyForJob}
-                className="bg-blue-600 p-2.5 px-10 text-white rounded mt-10"
+                className="bg-blue-600 p-2.5 px-10 text-white rounded mt-10 cursor-pointer"
               >
                 Apply Now
               </button>

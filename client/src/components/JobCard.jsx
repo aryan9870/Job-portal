@@ -7,7 +7,7 @@ const JobCard = ({ job }) => {
     const navigate = useNavigate()
 
   return (
-    <div className='border border-gray-200 p-6 shadow rounded'>
+    <div onClick={() => {navigate(`/apply-job/${job.id}`); scrollTo(0,0)}} className='border border-gray-200 p-6 shadow rounded'>
         <div className='flex justify-between items-center'>
             <img className='h-8' src={job.image} alt="" />
         </div>
@@ -18,8 +18,8 @@ const JobCard = ({ job }) => {
         </div>
         <p className='text-gray-500 text-sm mt-4' dangerouslySetInnerHTML={{__html:job.description.slice(0, 90)}}></p>
         <div className='mt-4 flex gap-4 text-sm'>
-            <button onClick={() => {navigate(`/apply-job/${job.id}`); scrollTo(0,0)}} className='bg-blue-600 text-white px-4 py-2 rounded'>Apply now</button>
-            <button onClick={() => {navigate(`/apply-job/${job.id}`); scrollTo(0,0)}} className='text-gray-500 border border-gray-500 px-4 py-2 rounded'>Learn more</button>
+            <button onClick={() => {navigate(`/apply-job/${job.id}`); scrollTo(0,0)}} className='bg-blue-600 text-white px-4 py-2 rounded cursor-pointer'>Apply now</button>
+            <button onClick={() => {navigate(`/apply-job/${job.id}`); scrollTo(0,0)}} className='text-gray-500 border border-gray-500 px-4 py-2 rounded cursor-pointer'>Learn more</button>
         </div>
     </div>
   )

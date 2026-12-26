@@ -132,13 +132,14 @@ const JobListing = () => {
               return (
                 <li key={index} className="flex gap-3 items-center">
                   <input
+                    
                     onClick={(e) => handleCategoryChange(category)}
-                    className="scale-125"
+                    className="scale-125 cursor-pointer"
                     type="checkbox"
                     name={category}
-                    id=""
+                    id={category}
                   />{" "}
-                  {category}
+                  <label className="cursor-pointer" htmlFor={category}>{category}</label>
                 </li>
               );
             })}
@@ -154,61 +155,63 @@ const JobListing = () => {
                 <li key={index} className="flex gap-3 items-center">
                   <input
                     onClick={(e) => handleLocationChange(location)}
-                    className="scale-125"
+                    className="scale-125 cursor-pointer"
                     type="checkbox"
                     name={location}
-                    id=""
+                    id={location}
                   />{" "}
-                  {location}
+                  <label className="cursor-pointer" htmlFor={location}>{location}</label>
                 </li>
               );
             })}
           </ul>
         </div>
       </div>
+      <div className="w-full lg:w-3/4 text-gray-800 max-lg:px-4 flex flex-col justify-between items-center">
+          {/* Job listings  */}
+          <div className="w-full text-gray-800">
+              <h3 className="font-medium text-3xl py-2" id="job-list">
+                Latest jobs
+              </h3>
+              <p className="mb-8">Get your desired job from top companies</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                {currentJobs.map((job, idx) => {
+                  return <JobCard job={job} key={idx} />;
+                })}
+              </div>
+              
+          </div>
+          <div className="flex justify-center mt-8 gap-2">
+                <button
+                  onClick={() => setCurrentPage((prev) => prev - 1)}
+                  disabled={currentPage === 1}
+                  className="px-4 py-2 border border-gray-300 text-gray-500 rounded disabled:opacity-50 cursor-pointer"
+                >
+                  <img src={assets.left_arrow_icon} alt="" />
+                </button>
 
-      {/* Job listings  */}
-      <div className="w-full lg:w-3/4 text-gray-800 max-lg:px-4">
-        <h3 className="font-medium text-3xl py-2" id="job-list">
-          Latest jobs
-        </h3>
-        <p className="mb-8">Get your desired job from top companies</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {currentJobs.map((job, idx) => {
-            return <JobCard job={job} key={idx} />;
-          })}
-        </div>
-        <div className="flex justify-center mt-8 gap-2">
-          <button
-            onClick={() => setCurrentPage((prev) => prev - 1)}
-            disabled={currentPage === 1}
-            className="px-4 py-2 border border-gray-300 text-gray-500 rounded disabled:opacity-50"
-          >
-            <img src={assets.left_arrow_icon} alt="" />
-          </button>
+                {[...Array(totalPages)].map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentPage(index + 1)}
+                    className={`px-4 py-2 border border-gray-300 rounded cursor-pointer ${
+                      currentPage === index + 1
+                        ? "bg-blue-100 text-blue-500"
+                        : "text-gray-500"
+                    }`}
+                  >
+                    {index + 1}
+                  </button>
+                ))}
 
-          {[...Array(totalPages)].map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentPage(index + 1)}
-              className={`px-4 py-2 border border-gray-300 rounded ${
-                currentPage === index + 1
-                  ? "bg-blue-100 text-blue-500"
-                  : "text-gray-500"
-              }`}
-            >
-              {index + 1}
-            </button>
-          ))}
-
-          <button
-            onClick={() => setCurrentPage((prev) => prev + 1)}
-            disabled={currentPage === Math.ceil(jobs.length / jobsPerPage)}
-            className="px-4 py-2 border border-gray-300 text-gray-500 rounded disabled:opacity-50"
-          >
-            <img src={assets.right_arrow_icon} alt="" />
-          </button>
-        </div>
+                <button
+                  onClick={() => setCurrentPage((prev) => prev + 1)}
+                  disabled={currentPage === Math.ceil(jobs.length / jobsPerPage)}
+                  className="px-4 py-2 border border-gray-300 text-gray-500 rounded disabled:opacity-50 cursor-pointer"
+                >
+                  <img src={assets.right_arrow_icon} alt="" />
+                </button>
+              </div>
       </div>
     </div>
   );
